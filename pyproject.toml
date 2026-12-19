@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tht-pdfstrata"
+version = "1.0.0"
+authors = [
+  { name="Peggy Foster", email="info@terrahydrotechnologies.com" },
+]
+description = "Layer-aware PDF sanitization, flattening, and compression engine for engineering and geospatial workflows."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Environment :: X11 Applications :: Qt",
+    "Topic :: Scientific/Engineering :: GIS",
+    "Topic :: Office/Business",
+]
+dependencies = [
+    "pymupdf>=1.23.0",
+    "PySide6>=6.5.0",
+]
+
+[project.urls]
+"Homepage" = "https://terrahydrotechnologies.com"
+"Bug Tracker" = "https://github.com/THTRVF/tht-pdfstrata/issues"
+
+[project.scripts]
+pdfstrata = "pdfstrata.cli:main"
+pdfstrata-gui = "pdfstrata.gui:main"

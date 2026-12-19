@@ -12,16 +12,18 @@ finish-args:
   - --filesystem=xdg-run/dconf
 
 modules:
-  - name: python3-pymupdf
+  - name: python3-dependencies
     buildsystem: simple
     build-commands:
-      - pip3 install --no-index --find-links="file://${PWD}" --prefix=${FLATPAK_DEST} pymupdf PySide6
+      - pip3 install --prefix=${FLATPAK_DEST} pymupdf PySide6
 
   - name: tht-pdfstrata
     buildsystem: simple
     build-commands:
       - pip3 install --no-deps --prefix=${FLATPAK_DEST} .
       - install -D -m 644 packaging/com.terrahydrotechnologies.pdfstrata.desktop ${FLATPAK_DEST}/share/applications/com.terrahydrotechnologies.pdfstrata.desktop
+      - install -D -m 644 packaging/com.terrahydrotechnologies.pdfstrata.metainfo.xml ${FLATPAK_DEST}/share/metainfo/com.terrahydrotechnologies.pdfstrata.metainfo.xml
+      - install -D -m 644 com.terrahydrotechnologies.pdfstrata.png ${FLATPAK_DEST}/share/icons/hicolor/256x256/apps/com.terrahydrotechnologies.pdfstrata.png
     sources:
       - type: dir
-        path: ..
+        path: .

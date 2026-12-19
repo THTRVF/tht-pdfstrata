@@ -32,3 +32,8 @@ For decades, working with technical PDFs in engineering, geotechnical, and legal
 ### Method 1: Using pip
 ```bash
 pip install tht-pdfstrata
+### Method 2: From Source
+```bash
+git clone https://github.com/THTRVF/tht-pdfstrata.git
+cd tht-pdfstrata
+pip install .

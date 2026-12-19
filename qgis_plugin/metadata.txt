@@ -1,0 +1,15 @@
+[general]
+name=THT-PDFStrata Exporter
+qgisMinimumVersion=3.22
+description=Layer-aware PDF sanitization, form freezing, and geometry-preserving compression for QGIS layouts
+about=Developed by Terra Hydro Technologies (Ravens Vue LLC). Post-processes and compresses QGIS Print Layout PDF exports while protecting GeoPDF spatial coordinates and 1:1 engineering sheet scales.
+version=1.0.0
+author=Peggy Foster (Terra Hydro Technologies)
+email=peggy@ravensvue.com
+repository=https://github.com/THTRVF/tht-pdfstrata
+tracker=https://github.com/THTRVF/tht-pdfstrata/issues
+homepage=https://terrahydrotechnologies.com
+category=Plugins
+tags=pdf, export, layout, compression, geopdf, sanitize, civil, engineering
+experimental=False
+deprecated=False

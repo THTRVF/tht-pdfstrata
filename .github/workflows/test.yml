@@ -3,9 +3,10 @@ name: THT-PDFStrata Test Suite
 on:
   push:
     branches: [ main ]
-  pull_request:
-    branches: [ main ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   test:
@@ -29,3 +30,46 @@ jobs:
       - name: Execute Strata Layer Test & Sample Verification
         run: |
           python -m unittest tests/test_strata.py
+
+      - name: Generate Official Sample PDF for Users
+        run: |
+          python -c "
+          import fitz, os
+          os.makedirs('samples', exist_ok=True)
+          doc = fitz.open()
+
+          # Page 1: Standard Letter (8.5x11) with Form Field & Metadata
+          p1 = doc.new_page(width=612, height=792)
+          p1.insert_text((72, 72), 'THT-PDFStrata Sample Engineering & Audit Report', fontsize=16)
+          p1.insert_text((72, 100), 'Page 1: 8.5 x 11 in (Letter) - Unflattened Interactive Form', fontsize=11)
+          w = fitz.Widget()
+          w.rect = fitz.Rect(72, 130, 320, 160)
+          w.field_name = 'Inspector_Signoff'
+          w.field_value = 'Pending Legal Review (Interactive Form Field)'
+          w.field_type = fitz.PDF_WIDGET_TYPE_TEXT
+          p1.add_widget(w)
+
+          # Page 2: Tabloid (11x17) Fold-out with Vector Linework
+          p2 = doc.new_page(width=1224, height=792)
+          p2.insert_text((72, 72), 'THT-PDFStrata Sample Geotechnical Profile', fontsize=16)
+          p2.insert_text((72, 100), 'Page 2: 11 x 17 in (Tabloid / Fold-out) - Vector Linework', fontsize=11)
+          p2.draw_line((72, 130), (1152, 130), color=(0.1, 0.4, 0.8), width=3)
+          p2.draw_rect(fitz.Rect(72, 160, 400, 350), color=(0.2, 0.6, 0.2), fill=(0.95, 0.98, 0.95))
+          p2.insert_text((90, 200), 'Simulated Subsurface Strata Log & Piezometric Elevation', fontsize=12)
+
+          doc.set_metadata({
+              'author': 'Sample Author (Tracking Metadata)',
+              'title': 'THT-PDFStrata Sample Test Document',
+              'creator': 'Internal Draft v1.0'
+          })
+
+          doc.save('samples/sample_input.pdf')
+          doc.close()
+          "
+
+      - name: Commit and Push Sample PDF to Repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add samples/sample_input.pdf
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Add official sample_input.pdf for user testing" && git push)

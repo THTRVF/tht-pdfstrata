@@ -32,3 +32,5 @@ dependencies = [
 [project.scripts]
 pdfstrata = "pdfstrata.cli:main"
 pdfstrata-gui = "pdfstrata.gui:main"
+[tool.setuptools]
+packages = ["pdfstrata"]

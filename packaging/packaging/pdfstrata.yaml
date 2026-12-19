@@ -1,0 +1,27 @@
+app-id: com.terrahydrotechnologies.pdfstrata
+runtime: org.kde.Platform
+runtime-version: '6.6'
+sdk: org.kde.Sdk
+command: pdfstrata-gui
+
+finish-args:
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --filesystem=host
+  - --filesystem=xdg-run/dconf
+
+modules:
+  - name: python3-pymupdf
+    buildsystem: simple
+    build-commands:
+      - pip3 install --no-index --find-links="file://${PWD}" --prefix=${FLATPAK_DEST} pymupdf PySide6
+
+  - name: tht-pdfstrata
+    buildsystem: simple
+    build-commands:
+      - pip3 install --no-deps --prefix=${FLATPAK_DEST} .
+      - install -D -m 644 packaging/com.terrahydrotechnologies.pdfstrata.desktop ${FLATPAK_DEST}/share/applications/com.terrahydrotechnologies.pdfstrata.desktop
+    sources:
+      - type: dir
+        path: ..

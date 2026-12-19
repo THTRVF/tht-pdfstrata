@@ -26,5 +26,7 @@ modules:
       - install -D -m 644 com.terrahydrotechnologies.pdfstrata.png ${FLATPAK_DEST}/share/icons/hicolor/256x256/apps/com.terrahydrotechnologies.pdfstrata.png
     sources:
       sources:
-      - type: dir
-        path: .
+      sources:
+      - type: git
+        url: https://github.com/THTRVF/tht-pdfstrata.git
+        tag: v1.0.0

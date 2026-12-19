@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=THT-PDFStrata
+GenericName=PDF Sanitizer & Optimizer
+Comment=Layer-aware PDF sanitization, form freezing, and geometry-preserving compression
+Exec=pdfstrata-gui %f
+Icon=com.terrahydrotechnologies.pdfstrata
+Terminal=false
+Type=Application
+Categories=Office;Graphics;Engineering;
+MimeType=application/pdf;
+Keywords=PDF;Sanitize;Flatten;Compress;GeoPDF;CAD;QGIS;Engineering;
+StartupNotify=true

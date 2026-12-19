@@ -25,8 +25,6 @@ modules:
       - install -D -m 644 packaging/com.terrahydrotechnologies.pdfstrata.metainfo.xml ${FLATPAK_DEST}/share/metainfo/com.terrahydrotechnologies.pdfstrata.metainfo.xml
       - install -D -m 644 com.terrahydrotechnologies.pdfstrata.png ${FLATPAK_DEST}/share/icons/hicolor/256x256/apps/com.terrahydrotechnologies.pdfstrata.png
     sources:
-      sources:
-      sources:
       - type: git
         url: https://github.com/THTRVF/tht-pdfstrata.git
         tag: v1.0.0

@@ -2,7 +2,7 @@
 
 > **Layer-Aware PDF Sanitization, Form Freezing & Geometry-Preserving Compression.**  
 > *Developed and Maintained by Terra Hydro Technologies (Ravens Vue LLC).*
-
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25465711.svg)](https://doi.org/10.5281/zenodo.25465711)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Platform: Cross-Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS-emerald)](https://github.com/THTRVF/tht-pdfstrata)
 [![Release: v1.0.0](https://img.shields.io/badge/Release-v1.0.0-cyan)](https://github.com/THTRVF/tht-pdfstrata/releases)
